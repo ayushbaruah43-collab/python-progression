@@ -1,53 +1,35 @@
-# Python Progression
+# Try Jupyter, powered by JupyterLite
 
-20 small, runnable Python files that take you from first steps to advanced
-language features. Standard library only; Python 3.10+ recommended.
+[![lite-badge](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://jupyter.org/try-jupyter)
 
-## Roadmap
+A tour of Jupyter and IPython, powered by JupyterLite.
 
-| # | File | Concepts |
-|---|------|----------|
-| **Basic** | | |
-| 01 | `basic/01_variables_and_types.py` | variables, types, arithmetic, f-strings |
-| 02 | `basic/02_control_flow.py` | if/elif/else, for, while, break/continue |
-| 03 | `basic/03_functions.py` | defaults, `*args`/`**kwargs`, recursion, lambda |
-| 04 | `basic/04_lists_tuples_sets.py` | sequences, slicing, set algebra |
-| 05 | `basic/05_dicts_and_strings.py` | dicts, word counting, string methods |
-| 06 | `basic/06_file_io.py` | reading/writing files with `with` |
-| 07 | `basic/07_error_handling.py` | try/except/else/finally, raising |
-| **Intermediate** | | |
-| 08 | `intermediate/08_classes_and_oop.py` | classes, properties, dunder methods |
-| 09 | `intermediate/09_inheritance_dataclasses.py` | ABCs, polymorphism, dataclasses |
-| 10 | `intermediate/10_comprehensions_generators.py` | comprehensions, generators, itertools |
-| 11 | `intermediate/11_decorators_closures.py` | closures, decorators, decorator factories |
-| 12 | `intermediate/12_json_csv_pathlib.py` | json, csv, pathlib |
-| 13 | `intermediate/13_regex_datetime.py` | regex, datetime, collections |
-| 14 | `intermediate/14_unit_testing.py` | unittest, subTests, mocking |
-| **Advanced** | | |
-| 15 | `advanced/15_context_managers_iterators.py` | context managers, iterator protocol |
-| 16 | `advanced/16_descriptors_metaclasses.py` | descriptors, `__slots__`, metaclasses |
-| 17 | `advanced/17_asyncio.py` | async/await, gather, queues, timeouts |
-| 18 | `advanced/18_threads_and_processes.py` | threads, locks, process pools |
-| 19 | `advanced/19_typing_protocols_generics.py` | Protocol, Generic, TypedDict |
-| 20 | `advanced/20_capstone_task_manager.py` | CLI app combining everything |
+## ✨ Try it in your browser ✨
 
-## Usage
+➡️ **https://jupyter.org/try-jupyter**
 
-```bash
-python basic/01_variables_and_types.py   # run any file
-python run_all.py                        # run all examples (except the CLI capstone)
-python intermediate/14_unit_testing.py   # run the tests
-python advanced/20_capstone_task_manager.py add "Learn Python" --priority 1
-python advanced/20_capstone_task_manager.py list
-```
+Clicking the link above should load a JupyterLab environment running in your browser. Open the Introductory notebook at `notebooks/Intro.ipynb` to get started.
 
-## Publish to GitHub
+## About this repository
 
-```bash
-gh repo create python-progression --public --source=. --push
-# or: create an empty repo on github.com, then
-git remote add origin https://github.com/<you>/python-progression.git
-git push -u origin main
-```
+This is a demonstration repository meant for use at `try.jupyter.org`. It uses the [JupyterLite project](https://jupyterlite.readthedocs.io/en/latest/) to embed a self-contained Jupyter environment in the browser, along with many popular packages in scientific computing.
 
-Released under the MIT License.
+It uses GitHub pages to serve the JupyterLite bundle, and is accessible at https://jupyter.org/try-jupyter.
+
+### How to edit these notebooks
+
+The notebooks in this repository are written with [JupyterLite kernels](https://jupyterlite.readthedocs.io/en/latest/kernels/index.html), so if you edit them locally, you will likely over-write the kernel information with your local kernels.
+As such, the easiest way to make edits to them is to do so [**via the Try Jupyter Page**](https://jupyter.org/try-jupyter).
+Make the edits you wish at that URL, then download the notebook and replace the one in a repository locally.
+
+### Beta site
+
+The beta site at https://jupyter.org/try-jupyter/beta/ serves the same notebooks with the pre-releases of JupyterLite, JupyterLab and Jupyter Notebook.
+`pixi run build-beta` builds it into `dist/beta` after `pixi run build`, and it loads the xeus kernel packages of the stable site to stay within the 1 GB limit of GitHub Pages.
+To follow a newer pre-release of a package, set its label channel (`_alpha`, `_beta` or `_rc`) and its lower bound in `pyproject.toml`, then run `pixi update -e beta`.
+Remove the label channel of a package once its final release is on conda-forge.
+
+### Report a Problem dialog
+
+The `feedback` folder holds a prebuilt JupyterLab extension, written by hand in `feedback/static/remoteEntry.js` so that it needs no build.
+It adds **Help > Report a Problem…**, which asks what the problem is about and opens a pre-filled issue in the repository that matches the answer.
